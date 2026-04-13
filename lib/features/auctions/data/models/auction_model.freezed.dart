@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuctionModel {
 
- int get id; String get productName; String? get description; String? get imageUrl; String? get sellerName; int? get sellerId; String? get winnerName; int? get winnerId; double get startingPrice; double? get currentPrice; DateTime? get endTime; String get visibility; String get status; int get bidCount; List<BidModel> get bids;
+ int get id; String get productName; String? get description; String? get imageUrl; String? get sellerName; String? get sellerEmail; String? get sellerPhone; int? get sellerId; String? get winnerName; int? get winnerId; double get startingPrice; double? get currentPrice; DateTime? get endTime; String get visibility; String get status; int get bidCount; List<BidModel> get bids;
 /// Create a copy of AuctionModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $AuctionModelCopyWith<AuctionModel> get copyWith => _$AuctionModelCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuctionModel&&(identical(other.id, id) || other.id == id)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.description, description) || other.description == description)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.sellerName, sellerName) || other.sellerName == sellerName)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.winnerName, winnerName) || other.winnerName == winnerName)&&(identical(other.winnerId, winnerId) || other.winnerId == winnerId)&&(identical(other.startingPrice, startingPrice) || other.startingPrice == startingPrice)&&(identical(other.currentPrice, currentPrice) || other.currentPrice == currentPrice)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.visibility, visibility) || other.visibility == visibility)&&(identical(other.status, status) || other.status == status)&&(identical(other.bidCount, bidCount) || other.bidCount == bidCount)&&const DeepCollectionEquality().equals(other.bids, bids));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuctionModel&&(identical(other.id, id) || other.id == id)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.description, description) || other.description == description)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.sellerName, sellerName) || other.sellerName == sellerName)&&(identical(other.sellerEmail, sellerEmail) || other.sellerEmail == sellerEmail)&&(identical(other.sellerPhone, sellerPhone) || other.sellerPhone == sellerPhone)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.winnerName, winnerName) || other.winnerName == winnerName)&&(identical(other.winnerId, winnerId) || other.winnerId == winnerId)&&(identical(other.startingPrice, startingPrice) || other.startingPrice == startingPrice)&&(identical(other.currentPrice, currentPrice) || other.currentPrice == currentPrice)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.visibility, visibility) || other.visibility == visibility)&&(identical(other.status, status) || other.status == status)&&(identical(other.bidCount, bidCount) || other.bidCount == bidCount)&&const DeepCollectionEquality().equals(other.bids, bids));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,productName,description,imageUrl,sellerName,sellerId,winnerName,winnerId,startingPrice,currentPrice,endTime,visibility,status,bidCount,const DeepCollectionEquality().hash(bids));
+int get hashCode => Object.hash(runtimeType,id,productName,description,imageUrl,sellerName,sellerEmail,sellerPhone,sellerId,winnerName,winnerId,startingPrice,currentPrice,endTime,visibility,status,bidCount,const DeepCollectionEquality().hash(bids));
 
 @override
 String toString() {
-  return 'AuctionModel(id: $id, productName: $productName, description: $description, imageUrl: $imageUrl, sellerName: $sellerName, sellerId: $sellerId, winnerName: $winnerName, winnerId: $winnerId, startingPrice: $startingPrice, currentPrice: $currentPrice, endTime: $endTime, visibility: $visibility, status: $status, bidCount: $bidCount, bids: $bids)';
+  return 'AuctionModel(id: $id, productName: $productName, description: $description, imageUrl: $imageUrl, sellerName: $sellerName, sellerEmail: $sellerEmail, sellerPhone: $sellerPhone, sellerId: $sellerId, winnerName: $winnerName, winnerId: $winnerId, startingPrice: $startingPrice, currentPrice: $currentPrice, endTime: $endTime, visibility: $visibility, status: $status, bidCount: $bidCount, bids: $bids)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $AuctionModelCopyWith<$Res>  {
   factory $AuctionModelCopyWith(AuctionModel value, $Res Function(AuctionModel) _then) = _$AuctionModelCopyWithImpl;
 @useResult
 $Res call({
- int id, String productName, String? description, String? imageUrl, String? sellerName, int? sellerId, String? winnerName, int? winnerId, double startingPrice, double? currentPrice, DateTime? endTime, String visibility, String status, int bidCount, List<BidModel> bids
+ int id, String productName, String? description, String? imageUrl, String? sellerName, String? sellerEmail, String? sellerPhone, int? sellerId, String? winnerName, int? winnerId, double startingPrice, double? currentPrice, DateTime? endTime, String visibility, String status, int bidCount, List<BidModel> bids
 });
 
 
@@ -65,13 +65,15 @@ class _$AuctionModelCopyWithImpl<$Res>
 
 /// Create a copy of AuctionModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? productName = null,Object? description = freezed,Object? imageUrl = freezed,Object? sellerName = freezed,Object? sellerId = freezed,Object? winnerName = freezed,Object? winnerId = freezed,Object? startingPrice = null,Object? currentPrice = freezed,Object? endTime = freezed,Object? visibility = null,Object? status = null,Object? bidCount = null,Object? bids = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? productName = null,Object? description = freezed,Object? imageUrl = freezed,Object? sellerName = freezed,Object? sellerEmail = freezed,Object? sellerPhone = freezed,Object? sellerId = freezed,Object? winnerName = freezed,Object? winnerId = freezed,Object? startingPrice = null,Object? currentPrice = freezed,Object? endTime = freezed,Object? visibility = null,Object? status = null,Object? bidCount = null,Object? bids = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,sellerName: freezed == sellerName ? _self.sellerName : sellerName // ignore: cast_nullable_to_non_nullable
+as String?,sellerEmail: freezed == sellerEmail ? _self.sellerEmail : sellerEmail // ignore: cast_nullable_to_non_nullable
+as String?,sellerPhone: freezed == sellerPhone ? _self.sellerPhone : sellerPhone // ignore: cast_nullable_to_non_nullable
 as String?,sellerId: freezed == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as int?,winnerName: freezed == winnerName ? _self.winnerName : winnerName // ignore: cast_nullable_to_non_nullable
 as String?,winnerId: freezed == winnerId ? _self.winnerId : winnerId // ignore: cast_nullable_to_non_nullable
@@ -167,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String productName,  String? description,  String? imageUrl,  String? sellerName,  int? sellerId,  String? winnerName,  int? winnerId,  double startingPrice,  double? currentPrice,  DateTime? endTime,  String visibility,  String status,  int bidCount,  List<BidModel> bids)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String productName,  String? description,  String? imageUrl,  String? sellerName,  String? sellerEmail,  String? sellerPhone,  int? sellerId,  String? winnerName,  int? winnerId,  double startingPrice,  double? currentPrice,  DateTime? endTime,  String visibility,  String status,  int bidCount,  List<BidModel> bids)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuctionModel() when $default != null:
-return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_that.sellerName,_that.sellerId,_that.winnerName,_that.winnerId,_that.startingPrice,_that.currentPrice,_that.endTime,_that.visibility,_that.status,_that.bidCount,_that.bids);case _:
+return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_that.sellerName,_that.sellerEmail,_that.sellerPhone,_that.sellerId,_that.winnerName,_that.winnerId,_that.startingPrice,_that.currentPrice,_that.endTime,_that.visibility,_that.status,_that.bidCount,_that.bids);case _:
   return orElse();
 
 }
@@ -188,10 +190,10 @@ return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String productName,  String? description,  String? imageUrl,  String? sellerName,  int? sellerId,  String? winnerName,  int? winnerId,  double startingPrice,  double? currentPrice,  DateTime? endTime,  String visibility,  String status,  int bidCount,  List<BidModel> bids)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String productName,  String? description,  String? imageUrl,  String? sellerName,  String? sellerEmail,  String? sellerPhone,  int? sellerId,  String? winnerName,  int? winnerId,  double startingPrice,  double? currentPrice,  DateTime? endTime,  String visibility,  String status,  int bidCount,  List<BidModel> bids)  $default,) {final _that = this;
 switch (_that) {
 case _AuctionModel():
-return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_that.sellerName,_that.sellerId,_that.winnerName,_that.winnerId,_that.startingPrice,_that.currentPrice,_that.endTime,_that.visibility,_that.status,_that.bidCount,_that.bids);case _:
+return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_that.sellerName,_that.sellerEmail,_that.sellerPhone,_that.sellerId,_that.winnerName,_that.winnerId,_that.startingPrice,_that.currentPrice,_that.endTime,_that.visibility,_that.status,_that.bidCount,_that.bids);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +210,10 @@ return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String productName,  String? description,  String? imageUrl,  String? sellerName,  int? sellerId,  String? winnerName,  int? winnerId,  double startingPrice,  double? currentPrice,  DateTime? endTime,  String visibility,  String status,  int bidCount,  List<BidModel> bids)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String productName,  String? description,  String? imageUrl,  String? sellerName,  String? sellerEmail,  String? sellerPhone,  int? sellerId,  String? winnerName,  int? winnerId,  double startingPrice,  double? currentPrice,  DateTime? endTime,  String visibility,  String status,  int bidCount,  List<BidModel> bids)?  $default,) {final _that = this;
 switch (_that) {
 case _AuctionModel() when $default != null:
-return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_that.sellerName,_that.sellerId,_that.winnerName,_that.winnerId,_that.startingPrice,_that.currentPrice,_that.endTime,_that.visibility,_that.status,_that.bidCount,_that.bids);case _:
+return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_that.sellerName,_that.sellerEmail,_that.sellerPhone,_that.sellerId,_that.winnerName,_that.winnerId,_that.startingPrice,_that.currentPrice,_that.endTime,_that.visibility,_that.status,_that.bidCount,_that.bids);case _:
   return null;
 
 }
@@ -223,7 +225,7 @@ return $default(_that.id,_that.productName,_that.description,_that.imageUrl,_tha
 @JsonSerializable()
 
 class _AuctionModel extends AuctionModel {
-  const _AuctionModel({required this.id, required this.productName, this.description, this.imageUrl, this.sellerName, this.sellerId, this.winnerName, this.winnerId, required this.startingPrice, this.currentPrice, this.endTime, this.visibility = 'PUBLIC', this.status = 'ACTIVE', this.bidCount = 0, final  List<BidModel> bids = const []}): _bids = bids,super._();
+  const _AuctionModel({required this.id, required this.productName, this.description, this.imageUrl, this.sellerName, this.sellerEmail, this.sellerPhone, this.sellerId, this.winnerName, this.winnerId, required this.startingPrice, this.currentPrice, this.endTime, this.visibility = 'PUBLIC', this.status = 'ACTIVE', this.bidCount = 0, final  List<BidModel> bids = const []}): _bids = bids,super._();
   factory _AuctionModel.fromJson(Map<String, dynamic> json) => _$AuctionModelFromJson(json);
 
 @override final  int id;
@@ -231,6 +233,8 @@ class _AuctionModel extends AuctionModel {
 @override final  String? description;
 @override final  String? imageUrl;
 @override final  String? sellerName;
+@override final  String? sellerEmail;
+@override final  String? sellerPhone;
 @override final  int? sellerId;
 @override final  String? winnerName;
 @override final  int? winnerId;
@@ -261,16 +265,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuctionModel&&(identical(other.id, id) || other.id == id)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.description, description) || other.description == description)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.sellerName, sellerName) || other.sellerName == sellerName)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.winnerName, winnerName) || other.winnerName == winnerName)&&(identical(other.winnerId, winnerId) || other.winnerId == winnerId)&&(identical(other.startingPrice, startingPrice) || other.startingPrice == startingPrice)&&(identical(other.currentPrice, currentPrice) || other.currentPrice == currentPrice)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.visibility, visibility) || other.visibility == visibility)&&(identical(other.status, status) || other.status == status)&&(identical(other.bidCount, bidCount) || other.bidCount == bidCount)&&const DeepCollectionEquality().equals(other._bids, _bids));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuctionModel&&(identical(other.id, id) || other.id == id)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.description, description) || other.description == description)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.sellerName, sellerName) || other.sellerName == sellerName)&&(identical(other.sellerEmail, sellerEmail) || other.sellerEmail == sellerEmail)&&(identical(other.sellerPhone, sellerPhone) || other.sellerPhone == sellerPhone)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.winnerName, winnerName) || other.winnerName == winnerName)&&(identical(other.winnerId, winnerId) || other.winnerId == winnerId)&&(identical(other.startingPrice, startingPrice) || other.startingPrice == startingPrice)&&(identical(other.currentPrice, currentPrice) || other.currentPrice == currentPrice)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.visibility, visibility) || other.visibility == visibility)&&(identical(other.status, status) || other.status == status)&&(identical(other.bidCount, bidCount) || other.bidCount == bidCount)&&const DeepCollectionEquality().equals(other._bids, _bids));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,productName,description,imageUrl,sellerName,sellerId,winnerName,winnerId,startingPrice,currentPrice,endTime,visibility,status,bidCount,const DeepCollectionEquality().hash(_bids));
+int get hashCode => Object.hash(runtimeType,id,productName,description,imageUrl,sellerName,sellerEmail,sellerPhone,sellerId,winnerName,winnerId,startingPrice,currentPrice,endTime,visibility,status,bidCount,const DeepCollectionEquality().hash(_bids));
 
 @override
 String toString() {
-  return 'AuctionModel(id: $id, productName: $productName, description: $description, imageUrl: $imageUrl, sellerName: $sellerName, sellerId: $sellerId, winnerName: $winnerName, winnerId: $winnerId, startingPrice: $startingPrice, currentPrice: $currentPrice, endTime: $endTime, visibility: $visibility, status: $status, bidCount: $bidCount, bids: $bids)';
+  return 'AuctionModel(id: $id, productName: $productName, description: $description, imageUrl: $imageUrl, sellerName: $sellerName, sellerEmail: $sellerEmail, sellerPhone: $sellerPhone, sellerId: $sellerId, winnerName: $winnerName, winnerId: $winnerId, startingPrice: $startingPrice, currentPrice: $currentPrice, endTime: $endTime, visibility: $visibility, status: $status, bidCount: $bidCount, bids: $bids)';
 }
 
 
@@ -281,7 +285,7 @@ abstract mixin class _$AuctionModelCopyWith<$Res> implements $AuctionModelCopyWi
   factory _$AuctionModelCopyWith(_AuctionModel value, $Res Function(_AuctionModel) _then) = __$AuctionModelCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String productName, String? description, String? imageUrl, String? sellerName, int? sellerId, String? winnerName, int? winnerId, double startingPrice, double? currentPrice, DateTime? endTime, String visibility, String status, int bidCount, List<BidModel> bids
+ int id, String productName, String? description, String? imageUrl, String? sellerName, String? sellerEmail, String? sellerPhone, int? sellerId, String? winnerName, int? winnerId, double startingPrice, double? currentPrice, DateTime? endTime, String visibility, String status, int bidCount, List<BidModel> bids
 });
 
 
@@ -298,13 +302,15 @@ class __$AuctionModelCopyWithImpl<$Res>
 
 /// Create a copy of AuctionModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? productName = null,Object? description = freezed,Object? imageUrl = freezed,Object? sellerName = freezed,Object? sellerId = freezed,Object? winnerName = freezed,Object? winnerId = freezed,Object? startingPrice = null,Object? currentPrice = freezed,Object? endTime = freezed,Object? visibility = null,Object? status = null,Object? bidCount = null,Object? bids = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? productName = null,Object? description = freezed,Object? imageUrl = freezed,Object? sellerName = freezed,Object? sellerEmail = freezed,Object? sellerPhone = freezed,Object? sellerId = freezed,Object? winnerName = freezed,Object? winnerId = freezed,Object? startingPrice = null,Object? currentPrice = freezed,Object? endTime = freezed,Object? visibility = null,Object? status = null,Object? bidCount = null,Object? bids = null,}) {
   return _then(_AuctionModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,productName: null == productName ? _self.productName : productName // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,sellerName: freezed == sellerName ? _self.sellerName : sellerName // ignore: cast_nullable_to_non_nullable
+as String?,sellerEmail: freezed == sellerEmail ? _self.sellerEmail : sellerEmail // ignore: cast_nullable_to_non_nullable
+as String?,sellerPhone: freezed == sellerPhone ? _self.sellerPhone : sellerPhone // ignore: cast_nullable_to_non_nullable
 as String?,sellerId: freezed == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as int?,winnerName: freezed == winnerName ? _self.winnerName : winnerName // ignore: cast_nullable_to_non_nullable
 as String?,winnerId: freezed == winnerId ? _self.winnerId : winnerId // ignore: cast_nullable_to_non_nullable

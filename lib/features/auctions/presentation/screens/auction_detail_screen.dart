@@ -31,6 +31,7 @@ class _AuctionDetailScreenState extends ConsumerState<AuctionDetailScreen> {
   final _unlockCodeCtrl = TextEditingController();
   bool _isUnlocking = false;
   Timer? _ticker;
+  Timer? _syncTimer;
   DateTime _now = DateTime.now();
 
   double? _parseCurrencyInput(String rawValue) {
@@ -53,6 +54,7 @@ class _AuctionDetailScreenState extends ConsumerState<AuctionDetailScreen> {
   @override
   void dispose() {
     _ticker?.cancel();
+    _syncTimer?.cancel();
     _unlockCodeCtrl.dispose();
     _unsubscribe?.call();
     super.dispose();
@@ -73,6 +75,8 @@ class _AuctionDetailScreenState extends ConsumerState<AuctionDetailScreen> {
 
       // Subscribe to WebSocket after data is loaded
       _subscribeToRealtime();
+      // Start periodic HTTP sync as fallback when WebSocket is unreliable
+      _startPeriodicSync();
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -80,6 +84,44 @@ class _AuctionDetailScreenState extends ConsumerState<AuctionDetailScreen> {
           _errorMessage = e.toString();
         });
       }
+    }
+  }
+
+  void _startPeriodicSync() {
+    _syncTimer?.cancel();
+    _syncTimer = Timer.periodic(const Duration(seconds: 5), (_) {
+      if (!mounted) return;
+      // Only poll when auction is still active
+      if (_detail?.auction.status != 'ACTIVE') {
+        _syncTimer?.cancel();
+        return;
+      }
+      _syncFromApi();
+    });
+  }
+
+  Future<void> _syncFromApi() async {
+    if (!mounted) return;
+    try {
+      final repo = ref.read(auctionRepositoryProvider);
+      final data = await repo.getAuctionDetail(widget.auctionId);
+      if (!mounted) return;
+
+      // Detect auction ended
+      if (data.auction.status == 'ENDED' && _detail?.auction.status == 'ACTIVE') {
+        setState(() { _detail = data; });
+        _syncTimer?.cancel();
+        return;
+      }
+
+      // Update bids and price if newer data
+      final newPrice = data.auction.currentPrice ?? 0;
+      final oldPrice = _detail?.auction.currentPrice ?? 0;
+      if (newPrice >= oldPrice) {
+        setState(() { _detail = data; });
+      }
+    } catch (_) {
+      // Silently ignore sync errors
     }
   }
 
@@ -302,6 +344,16 @@ class _AuctionDetailScreenState extends ConsumerState<AuctionDetailScreen> {
                         const SizedBox(height: 16),
                         _buildStatBox('Seller', auction.sellerName ?? 'Anonymous', Icons.storefront_rounded, Colors.purple),
                         const SizedBox(height: 12),
+                        if (auction.sellerEmail != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _buildStatBox('Email', auction.sellerEmail!, Icons.email_outlined, Colors.blue),
+                          ),
+                        if (auction.sellerPhone != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _buildStatBox('Phone', auction.sellerPhone!, Icons.phone_outlined, Colors.green),
+                          ),
                         _buildStatBox('Starting Price', formatCurrency.format(auction.startingPrice), Icons.payments_rounded, Colors.teal),
                         const SizedBox(height: 120),
                       ],
@@ -576,9 +628,11 @@ class _AuctionDetailScreenState extends ConsumerState<AuctionDetailScreen> {
                 });
                 
                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                  content: Text('Bid placed successfully!'), 
+                  content: Text('Bid placed successfully!'),
                   backgroundColor: AppColors.success
                 ));
+                // Sync from API to confirm bid is persisted
+                _syncFromApi();
               }
             } catch (e) {
               if (mounted) {

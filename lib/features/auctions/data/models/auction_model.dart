@@ -15,6 +15,8 @@ abstract class AuctionModel with _$AuctionModel {
     String? description,
     String? imageUrl,
     String? sellerName,
+    String? sellerEmail,
+    String? sellerPhone,
     int? sellerId,
     String? winnerName,
     int? winnerId,

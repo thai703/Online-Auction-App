@@ -42,6 +42,28 @@ class AuthRepository {
     }
   }
 
+  Future<LoginResponse> loginWithGoogle(String idToken) async {
+    try {
+      final response = await _dio.post('/api/auth/google', data: {'idToken': idToken});
+      return LoginResponse.fromJson(response.data['data']);
+    } on DioException catch (e) {
+      throw Exception(e.response?.data['message'] ?? 'Google login failed');
+    }
+  }
+
+  Future<String> forgotPassword(String email) async {
+    try {
+      final response = await _dio.post(
+        '/api/auth/forgot-password',
+        data: {'email': email},
+      );
+      return response.data['message']?.toString() ??
+          'If an account exists with that email, a reset link has been sent.';
+    } on DioException catch (e) {
+      throw Exception(e.response?.data['message'] ?? 'Unable to send reset email');
+    }
+  }
+
   Future<String> resendVerification(String email) async {
     try {
       final response = await _dio.post(

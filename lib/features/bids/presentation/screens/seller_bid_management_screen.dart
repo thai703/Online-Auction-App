@@ -13,7 +13,29 @@ final sellerBidsProvider = FutureProvider.autoDispose.family<List<BidModel>, int
 
 class SellerBidManagementScreen extends ConsumerWidget {
   final int auctionId;
-  const SellerBidManagementScreen({super.key, required this.auctionId});
+  final String visibility;
+  final int? winnerId;
+  const SellerBidManagementScreen({
+    super.key,
+    required this.auctionId,
+    this.visibility = 'PUBLIC',
+    this.winnerId,
+  });
+
+  String _maskName(String name) {
+    if (name.length <= 2) return '${name[0]}***';
+    return '${name[0]}***${name[name.length - 1]}';
+  }
+
+  String _resolveBidderName(BidModel bid, bool isTopBid) {
+    final rawName = bid.bidderName ?? 'Anonymous User';
+    if (visibility != 'PRIVATE') return rawName;
+    // For private auctions, only show winner name (top bid)
+    if (isTopBid && winnerId != null && bid.bidderId == winnerId) {
+      return rawName;
+    }
+    return _maskName(rawName);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -108,9 +130,9 @@ class SellerBidManagementScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              bid.bidderName ?? 'Anonymous User',
+                              _resolveBidderName(bid, isTopBid),
                               style: TextStyle(
-                                fontSize: 16, 
+                                fontSize: 16,
                                 fontWeight: isTopBid ? FontWeight.bold : FontWeight.w600,
                                 color: AppColors.textPrimary
                               ),

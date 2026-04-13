@@ -115,6 +115,7 @@ class SellerDashboard extends ConsumerWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 100),
             ],
           ),
         ),

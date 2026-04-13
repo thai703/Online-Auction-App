@@ -22,7 +22,7 @@ class StompService {
     }
 
     final token = await _tokenStorage.getToken();
-    final wsUrl = AppConfig.baseUrl.replaceFirst('http', 'ws') + '/ws/raw';
+    final wsUrl = AppConfig.baseUrl.replaceFirst('https', 'wss').replaceFirst('http', 'ws').replaceAll(RegExp(r'/$'), '') + '/ws/raw';
     
     print("STOMP: Initializing connection to $wsUrl...");
 

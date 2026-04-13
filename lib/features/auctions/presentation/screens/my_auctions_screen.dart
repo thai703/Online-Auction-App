@@ -94,10 +94,8 @@ class _MyAuctionsScreenState extends ConsumerState<MyAuctionsScreen> {
            IconButton(
              icon: const Icon(Icons.add_circle_rounded, color: AppColors.primary, size: 28), 
              onPressed: () async {
-               final created = await context.push('/create_auction');
-               if (created == true) {
-                 ref.invalidate(sellerAuctionsListProvider);
-               }
+               await context.push('/create_auction');
+               ref.invalidate(sellerAuctionsListProvider);
              }
            ),
            const SizedBox(width: 8)
@@ -220,13 +218,11 @@ class _MyAuctionsScreenState extends ConsumerState<MyAuctionsScreen> {
                                            ),
                                            onTap: () async {
                                              Navigator.pop(context);
-                                             final updated = await parentContext.push(
+                                             await parentContext.push(
                                                '/edit_auction',
                                                extra: item,
                                              );
-                                             if (updated == true) {
-                                               ref.invalidate(sellerAuctionsListProvider);
-                                             }
+                                             ref.invalidate(sellerAuctionsListProvider);
                                            },
                                          ),
                                        if (item.status == 'DRAFT')
@@ -272,7 +268,10 @@ class _MyAuctionsScreenState extends ConsumerState<MyAuctionsScreen> {
                                            subtitle: const Text('Review users who placed bids on this item', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
                                            onTap: () {
                                              Navigator.pop(context);
-                                             parentContext.push('/seller/auction/${item.id}/bids');
+                                             parentContext.push(
+                                               '/seller/auction/${item.id}/bids',
+                                               extra: {'visibility': item.visibility, 'winnerId': item.winnerId},
+                                             );
                                            },
                                          ),
                                      ],

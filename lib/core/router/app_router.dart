@@ -20,6 +20,7 @@ import '../../features/bids/presentation/screens/seller_bid_management_screen.da
 import '../../features/bids/presentation/screens/seller_bids_overview_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/verify_screen.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/dashboard/presentation/widgets/scaffold_with_nav_bar.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -43,12 +44,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return isSplash ? null : '/splash';
       }
 
+      final isForgotPassword = state.uri.path == '/forgot-password';
+
       if (!isAuth) {
-        if (!isLogin && !isRegister && !isVerify) return '/login';
+        if (!isLogin && !isRegister && !isVerify && !isForgotPassword) return '/login';
         return null; 
       }
 
-      if (isAuth && (isLogin || isSplash || isRegister || isVerify)) {
+      if (isAuth && (isLogin || isSplash || isRegister || isVerify || isForgotPassword)) {
         return '/auctions';
       }
 
@@ -66,6 +69,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        builder: (context, state) => const ForgotPasswordScreen(),
       ),
       GoRoute(
         path: '/verify',
@@ -181,7 +188,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) {
           final id = int.parse(state.pathParameters['id']!);
-          return SellerBidManagementScreen(auctionId: id);
+          final extra = state.extra as Map<String, dynamic>?;
+          return SellerBidManagementScreen(
+            auctionId: id,
+            visibility: extra?['visibility'] as String? ?? 'PUBLIC',
+            winnerId: extra?['winnerId'] as int?,
+          );
         },
       ),
       // Dashboard routes (accessible from shortcuts)

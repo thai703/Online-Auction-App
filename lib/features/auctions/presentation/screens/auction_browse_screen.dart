@@ -16,6 +16,13 @@ class AuctionBrowseScreen extends ConsumerStatefulWidget {
 
 class _AuctionBrowseScreenState extends ConsumerState<AuctionBrowseScreen> {
   String _keyword = '';
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   Future<void> _refreshAuctions() async {
     await ref.refresh(
@@ -45,11 +52,21 @@ class _AuctionBrowseScreenState extends ConsumerState<AuctionBrowseScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
             child: TextField(
+              controller: _searchController,
               style: GoogleFonts.inter(fontWeight: FontWeight.w500),
               decoration: InputDecoration(
                 hintText: 'Search exclusive items...',
                 hintStyle: GoogleFonts.inter(color: AppColors.textSecondary, fontSize: 14),
                 prefixIcon: const Icon(Icons.search_rounded, color: AppColors.primary, size: 22),
+                suffixIcon: _keyword.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.close_rounded, size: 20),
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() { _keyword = ''; });
+                        },
+                      )
+                    : null,
                 fillColor: AppColors.surfaceContainerLow,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               ),

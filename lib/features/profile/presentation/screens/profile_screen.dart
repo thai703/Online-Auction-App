@@ -4,12 +4,56 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/services/biometric_service.dart';
 
-class ProfileScreen extends ConsumerWidget {
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  bool _biometricAvailable = false;
+  bool _biometricEnabled = false;
+  bool _biometricLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBiometricState();
+  }
+
+  Future<void> _loadBiometricState() async {
+    final biometric = ref.read(biometricServiceProvider);
+    final available = await biometric.isAvailable();
+    final enabled = await biometric.isEnabled();
+    if (mounted) {
+      setState(() {
+        _biometricAvailable = available;
+        _biometricEnabled = enabled;
+        _biometricLoading = false;
+      });
+    }
+  }
+
+  Future<void> _toggleBiometric(bool value) async {
+    final biometric = ref.read(biometricServiceProvider);
+
+    if (value) {
+      // Verify identity before enabling
+      final authenticated = await biometric.authenticate(
+        reason: 'Verify your identity to enable biometric login',
+      );
+      if (!authenticated) return;
+    }
+
+    await biometric.setEnabled(value);
+    if (mounted) setState(() => _biometricEnabled = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
 
     return Scaffold(
@@ -78,6 +122,30 @@ class ProfileScreen extends ConsumerWidget {
             
             const SizedBox(height: 32),
             
+            _buildGroupTitle('SECURITY'),
+            if (!_biometricLoading && _biometricAvailable)
+              _buildSettingsGroup([
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                  leading: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(color: AppColors.surfaceContainerLow, borderRadius: BorderRadius.circular(10)),
+                    child: const Icon(Icons.fingerprint_rounded, color: AppColors.primary, size: 20),
+                  ),
+                  title: Text('Biometric Login', style: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 15)),
+                  subtitle: Text(
+                    _biometricEnabled ? 'Enabled' : 'Use fingerprint or face to log in',
+                    style: GoogleFonts.inter(color: AppColors.textSecondary, fontSize: 12),
+                  ),
+                  trailing: Switch.adaptive(
+                    value: _biometricEnabled,
+                    onChanged: _toggleBiometric,
+                    activeColor: AppColors.primary,
+                  ),
+                ),
+              ]),
+            if (!_biometricLoading && _biometricAvailable) const SizedBox(height: 32),
+
             _buildGroupTitle('SYSTEM'),
             _buildSettingsGroup([
               _buildListTile(context, Icons.notifications_none_rounded, 'Notifications', () {}),

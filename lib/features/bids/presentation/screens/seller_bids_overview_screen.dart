@@ -174,6 +174,23 @@ class _SellerBidsOverviewScreenState
     );
   }
 
+  String _maskName(String name) {
+    if (name.length <= 2) return '${name[0]}***';
+    return '${name[0]}***${name[name.length - 1]}';
+  }
+
+  String _resolveNameForOverview(SellerBidOverviewModel overview, BidModel bid) {
+    final rawName = bid.bidderName ?? 'Unknown bidder';
+    if (overview.auction.visibility != 'PRIVATE') return rawName;
+    // For ended private auctions, show winner name only
+    if (overview.auction.status == 'ENDED' &&
+        overview.auction.winnerId != null &&
+        bid.bidderId == overview.auction.winnerId) {
+      return rawName;
+    }
+    return _maskName(rawName);
+  }
+
   Widget _buildAuctionCard(
     BuildContext context,
     SellerBidOverviewModel overview,
@@ -317,6 +334,7 @@ class _SellerBidsOverviewScreenState
                       isEnded: isEnded,
                       currencyFormat: currencyFormat,
                       dateFormat: dateFormat,
+                      displayName: _resolveNameForOverview(overview, entry.value),
                     ),
                   ),
                 ),
@@ -336,7 +354,10 @@ class _SellerBidsOverviewScreenState
           Align(
             alignment: Alignment.centerRight,
             child: TextButton.icon(
-              onPressed: () => context.push('/seller/auction/${auction.id}/bids'),
+              onPressed: () => context.push(
+                '/seller/auction/${auction.id}/bids',
+                extra: {'visibility': auction.visibility, 'winnerId': auction.winnerId},
+              ),
               icon: const Icon(Icons.gavel_rounded),
               label: const Text('View Full Bids'),
             ),
@@ -424,6 +445,7 @@ class _SellerBidsOverviewScreenState
     required bool isEnded,
     required NumberFormat currencyFormat,
     required DateFormat dateFormat,
+    required String displayName,
   }) {
     final highlightLabel = isEnded ? 'Winning Bid' : 'Highest Bid';
 
@@ -455,7 +477,7 @@ class _SellerBidsOverviewScreenState
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${bid.bidderName ?? 'Unknown bidder'}  |  ${_formatBidDate(bid.bidTime, dateFormat)}',
+                  '$displayName  |  ${_formatBidDate(bid.bidTime, dateFormat)}',
                   style: const TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 12,

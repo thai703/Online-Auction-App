@@ -30,6 +30,17 @@ final dioProvider = Provider<Dio>((ref) {
           // Token expired → schedule logout outside build cycle
           Future(() => ref.read(authProvider.notifier).logout());
         }
+        if (e.type == DioExceptionType.connectionTimeout ||
+            e.type == DioExceptionType.receiveTimeout ||
+            e.type == DioExceptionType.sendTimeout ||
+            e.type == DioExceptionType.connectionError) {
+          return handler.next(DioException(
+            requestOptions: e.requestOptions,
+            error: 'No internet connection. Please check your network and try again.',
+            type: e.type,
+            response: e.response,
+          ));
+        }
         return handler.next(e);
       },
     ),

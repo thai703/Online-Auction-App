@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -67,18 +68,20 @@ class SellerAuctionRepository {
         response = await _dio.post(
           '/api/seller/auctions',
           data: formData,
-          options: Options(contentType: 'multipart/form-data'),
         );
       } else {
         response = await _dio.put(
           '/api/seller/auctions/$id',
           data: formData,
-          options: Options(contentType: 'multipart/form-data'),
         );
       }
 
+      final rawData = response.data is String
+          ? jsonDecode(response.data as String)
+          : response.data;
+
       final apiResponse = ApiResponse<AuctionModel>.fromJson(
-        response.data,
+        rawData as Map<String, dynamic>,
         (json) => AuctionModel.fromJson(json as Map<String, dynamic>),
       );
 

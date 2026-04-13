@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
@@ -224,7 +225,7 @@ class _CreateAuctionScreenState extends ConsumerState<CreateAuctionScreen> {
           backgroundColor: AppColors.success,
         ),
       );
-      Navigator.pop(context, true);
+      context.pop(true);
     } catch (e) {
       if (!mounted) return;
       final rawMessage = e.toString();
@@ -464,14 +465,13 @@ class _CreateAuctionScreenState extends ConsumerState<CreateAuctionScreen> {
                               secondaryActionLabel,
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                                fontSize: 15,
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 12),
                         Expanded(
-                          flex: 2,
                           child: ElevatedButton(
                             onPressed: () => _submit('publish'),
                             style: ElevatedButton.styleFrom(
@@ -487,7 +487,7 @@ class _CreateAuctionScreenState extends ConsumerState<CreateAuctionScreen> {
                               primaryActionLabel,
                               style: const TextStyle(
                                 fontWeight: FontWeight.w800,
-                                fontSize: 16,
+                                fontSize: 15,
                                 letterSpacing: 0.5,
                               ),
                             ),
